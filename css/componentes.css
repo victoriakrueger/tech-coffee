@@ -1,0 +1,655 @@
+/* ==========================================================================
+   COMPONENTES — peças reutilizadas em várias páginas
+   (header, menu mobile, footer, botões, cards, formulários, toast, modal)
+   ========================================================================== */
+
+/* ---------- Header (<tc-header>) ---------- */
+tc-header {
+  display: block;
+  min-height: var(--altura-header);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header {
+  height: var(--altura-header);
+  background-color: var(--cor-creme);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.header__conteudo {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Logo "TECH COFFEE / CAFÉ & MÁQUINAS" */
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo__nome {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.01em;
+  color: var(--cor-cafe-escuro);
+}
+
+.logo__slogan {
+  margin-top: 4px;
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: var(--cor-caramelo);
+}
+
+.logo--claro .logo__nome {
+  color: var(--cor-creme);
+}
+
+.logo--claro .logo__slogan {
+  color: var(--cor-areia);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav__lista {
+  display: flex;
+  gap: 28px;
+}
+
+.nav__link {
+  position: relative;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--cor-texto);
+  padding: 6px 0;
+  transition: color var(--transicao);
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--cor-caramelo);
+  transition: width var(--transicao);
+}
+
+.nav__link:hover::after,
+.nav__link--ativo::after {
+  width: 100%;
+}
+
+.nav__link--ativo {
+  font-weight: 700;
+}
+
+.botao-conta {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--cor-bege);
+  color: var(--cor-marrom);
+  transition: background-color var(--transicao);
+}
+
+.botao-conta:hover {
+  background-color: var(--cor-areia);
+}
+
+.botao-conta svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Botão hambúrguer (só aparece no mobile) */
+.botao-menu {
+  display: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  color: var(--cor-creme);
+}
+
+.botao-menu svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ---------- Menu mobile ---------- */
+.menu-mobile {
+  position: fixed;
+  inset: var(--altura-header) 0 0 0;
+  background-color: var(--cor-creme);
+  padding: 36px 28px;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s;
+  z-index: 99;
+}
+
+.menu-mobile--aberto {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.menu-mobile__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-mobile__link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-cafe-escuro);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.menu-mobile__link svg {
+  width: 22px;
+  height: 22px;
+  color: var(--cor-caramelo);
+  flex-shrink: 0;
+}
+
+.menu-mobile__link--ativo {
+  color: var(--cor-caramelo);
+}
+
+@media (max-width: 768px) {
+  .header {
+    background-color: var(--cor-marrom);
+    border-bottom: none;
+  }
+
+  .header .logo__nome {
+    color: var(--cor-creme);
+    font-size: 1.05rem;
+  }
+
+  .header .logo__slogan {
+    color: var(--cor-areia);
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .botao-menu {
+    display: grid;
+  }
+}
+
+/* ---------- Footer (<tc-footer>) ---------- */
+.footer {
+  background-color: var(--cor-cafe-escuro);
+  color: var(--cor-areia);
+  padding: 56px 0 24px;
+}
+
+.footer__grade {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer p,
+.footer a {
+  color: var(--cor-areia);
+  font-size: 0.85rem;
+}
+
+.footer a:hover {
+  color: var(--cor-creme);
+}
+
+.footer__descricao {
+  margin-top: 16px;
+  max-width: 300px;
+}
+
+.footer__titulo {
+  font-family: var(--fonte-texto);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cor-creme);
+  margin-bottom: 14px;
+}
+
+.footer__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__rodape {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(216, 193, 166, 0.2);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .footer__grade {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 22px;
+  border-radius: var(--raio-pequeno);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color var(--transicao), color var(--transicao), transform var(--transicao);
+}
+
+.botao:active {
+  transform: translateY(1px);
+}
+
+.botao--primario {
+  background-color: var(--cor-marrom);
+  color: var(--cor-branco);
+  border: 1px solid var(--cor-marrom);
+}
+
+.botao--primario:hover {
+  background-color: var(--cor-marrom-hover);
+}
+
+.botao--secundario {
+  background-color: transparent;
+  color: var(--cor-marrom);
+  border: 1px solid var(--cor-marrom);
+}
+
+.botao--secundario:hover {
+  background-color: var(--cor-marrom);
+  color: var(--cor-branco);
+}
+
+.botao--largo {
+  width: 100%;
+}
+
+/* Link de texto com seta ("VER TODOS →") */
+.link-seta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cor-cafe-escuro);
+  white-space: nowrap;
+}
+
+.link-seta span {
+  transition: transform var(--transicao);
+}
+
+.link-seta:hover span {
+  transform: translateX(4px);
+}
+
+/* ---------- Cabeçalho de seção ---------- */
+.cabecalho-secao {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+/* ---------- Card de produto (café) ---------- */
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card-produto {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 8px;
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.card-produto:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra);
+}
+
+.card-produto__imagem {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--raio-pequeno);
+  background-color: var(--cor-bege);
+}
+
+.card-produto__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  padding: 14px 8px 8px;
+}
+
+.card-produto__descricao {
+  font-size: 0.8rem;
+}
+
+.card-produto__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.card-produto__preco {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.card-produto__botao {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--cor-bege);
+  color: var(--cor-marrom);
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+.card-produto__botao:hover {
+  background-color: var(--cor-marrom);
+  color: var(--cor-branco);
+}
+
+/* ---------- Card de máquina ---------- */
+.grade-maquinas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+  justify-content: center;
+  gap: 40px;
+}
+
+.card-maquina {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-maquina__imagem-fundo {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--raio-pequeno);
+  background: linear-gradient(160deg, #dcc7ae, #c9ae90);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.card-maquina__imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card-maquina:hover .card-maquina__imagem {
+  transform: scale(1.05);
+}
+
+.card-maquina__nome {
+  font-size: 0.9rem;
+}
+
+.card-maquina__descricao {
+  font-size: 0.78rem;
+}
+
+.card-maquina__preco {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.card-maquina__preco small {
+  font-weight: 400;
+  color: var(--cor-texto-suave);
+}
+
+@media (max-width: 960px) {
+  .grade-produtos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .grade-maquinas {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .grade-produtos,
+  .grade-maquinas {
+    grid-template-columns: 1fr;
+  }
+
+  /* No mobile o nome da máquina fica centralizado, como no protótipo */
+  .card-maquina {
+    background-color: var(--cor-branco);
+    border-radius: var(--raio);
+    padding: 12px 12px 18px;
+    box-shadow: var(--sombra);
+    text-align: center;
+  }
+
+  .card-maquina__nome {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* ---------- Formulários ---------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.campo__rotulo {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cor-texto);
+}
+
+.campo__entrada {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  background-color: var(--cor-branco);
+  border: 1px solid var(--cor-areia);
+  border-radius: var(--raio-pequeno);
+  font-size: 0.85rem;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+textarea.campo__entrada {
+  height: auto;
+  min-height: 110px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.campo__entrada::placeholder {
+  color: #a99d94;
+}
+
+.campo__entrada:focus {
+  outline: none;
+  border-color: var(--cor-caramelo);
+  box-shadow: 0 0 0 3px rgba(156, 91, 52, 0.15);
+}
+
+.campo--erro .campo__entrada {
+  border-color: var(--cor-erro);
+}
+
+.campo__erro {
+  min-height: 1em;
+  font-size: 0.72rem;
+  color: var(--cor-erro);
+}
+
+/* ---------- Toast (mensagem rápida) ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 300;
+  max-width: calc(100% - 32px);
+  padding: 14px 20px;
+  border-radius: var(--raio);
+  background-color: var(--cor-cafe-escuro);
+  color: var(--cor-creme);
+  font-size: 0.85rem;
+  box-shadow: var(--sombra-forte);
+  opacity: 0;
+  transform: translate(-50%, 20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.toast--visivel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Modal (<dialog>) ---------- */
+.modal {
+  width: min(440px, calc(100% - 32px));
+  margin: auto;
+  border: none;
+  border-radius: var(--raio);
+  padding: 28px;
+  background-color: var(--cor-creme);
+  box-shadow: var(--sombra-forte);
+}
+
+.modal::backdrop {
+  background-color: rgba(31, 20, 16, 0.55);
+}
+
+.modal__titulo {
+  margin-bottom: 6px;
+}
+
+.modal__texto {
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.modal__acoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.modal__acoes .botao {
+  flex: 1;
+}
+
+.modal__planos {
+  border: none;
+}
+
+/* Opções de plano dentro do modal */
+.plano {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background-color: var(--cor-branco);
+  cursor: pointer;
+  transition: border-color var(--transicao);
+}
+
+.plano:has(input:checked) {
+  border-color: var(--cor-caramelo);
+  box-shadow: 0 0 0 2px rgba(156, 91, 52, 0.15);
+}
+
+.plano input {
+  accent-color: var(--cor-marrom);
+}
+
+.plano__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.plano__info small {
+  font-weight: 400;
+  color: var(--cor-texto-suave);
+}
+
+.plano__preco {
+  font-size: 0.85rem;
+  font-weight: 700;
+}

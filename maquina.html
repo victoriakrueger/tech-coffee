@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalhes, especificações e planos de aluguel da máquina de café.">
+  <title>Detalhes da máquina | Tech Coffee</title>
+
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+
+  <script src="js/dados.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/componentes/tc-header.js" defer></script>
+  <script src="js/componentes/tc-footer.js" defer></script>
+  <script src="js/componentes/cards.js" defer></script>
+  <script src="js/paginas/maquina.js" defer></script>
+</head>
+<body>
+  <tc-header ativo="maquinas"></tc-header>
+
+  <main id="conteudo">
+    <!-- O conteúdo é preenchido pelo JavaScript conforme o ?id= da URL -->
+    <section class="detalhe">
+      <div class="container" id="detalhe"></div>
+    </section>
+
+    <section class="secao secao--bege" aria-labelledby="titulo-outras">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <div>
+            <span class="sobretitulo">Compare</span>
+            <h2 id="titulo-outras">Outras máquinas</h2>
+          </div>
+          <a class="link-seta" href="maquinas.html">Ver todas <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grade-maquinas" id="outras-maquinas"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de escolha do plano de aluguel -->
+  <dialog class="modal" id="modal-aluguel" aria-labelledby="titulo-modal">
+    <form method="dialog">
+      <h2 class="modal__titulo" id="titulo-modal">Alugar máquina</h2>
+      <p class="modal__texto"></p>
+      <fieldset class="modal__planos">
+        <legend class="visualmente-oculto">Plano de aluguel</legend>
+        <div id="lista-planos"></div>
+      </fieldset>
+      <div class="modal__acoes">
+        <button class="botao botao--secundario" type="button" data-fechar>Cancelar</button>
+        <button class="botao botao--primario" type="submit">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <tc-footer></tc-footer>
+</body>
+</html>

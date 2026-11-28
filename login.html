@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entre na sua conta Tech Coffee.">
+  <title>Minha conta | Tech Coffee</title>
+
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+
+  <script src="js/utils.js" defer></script>
+  <script src="js/paginas/login.js" defer></script>
+</head>
+<body>
+  <main class="login" id="conteudo">
+    <!-- Painel escuro (no mobile vira a barra superior) -->
+    <aside class="login__painel">
+      <a class="logo logo--claro" href="index.html" aria-label="Tech Coffee — voltar para o início">
+        <span class="logo__nome">TECH COFFEE</span>
+        <span class="logo__slogan">CAFÉ &amp; MÁQUINAS</span>
+      </a>
+
+      <div class="login__texto">
+        <p class="login__frase">
+          Seu café,<br>sua conta,<br>seu momento.
+        </p>
+        <p>Acesse para acompanhar pedidos, aluguéis e descobrir recomendações feitas para você.</p>
+      </div>
+
+      <p class="login__creditos">© Tech Coffee</p>
+    </aside>
+
+    <!-- Formulário -->
+    <section class="login__area">
+      <div class="login__caixa">
+        <div class="login__cabecalho">
+          <span class="sobretitulo">Bem-vindo de volta</span>
+          <h1 id="titulo-login">Entrar na sua conta</h1>
+          <p id="subtitulo-login">Use seus dados para continuar a sua experiência Tech Coffee.</p>
+        </div>
+
+        <form id="form-login" novalidate>
+          <div class="campo" id="grupo-nome" hidden>
+            <label class="campo__rotulo" for="nome">Nome</label>
+            <input class="campo__entrada" type="text" id="nome" name="nome"
+                   placeholder="Seu nome completo" autocomplete="name">
+            <span class="campo__erro"></span>
+          </div>
+
+          <div class="campo">
+            <label class="campo__rotulo" for="email">E-mail</label>
+            <input class="campo__entrada" type="email" id="email" name="email"
+                   placeholder="voce@email.com" autocomplete="email" required>
+            <span class="campo__erro"></span>
+          </div>
+
+          <div class="campo">
+            <label class="campo__rotulo" for="senha">Senha</label>
+            <div class="campo-senha">
+              <input class="campo__entrada" type="password" id="senha" name="senha"
+                     placeholder="••••••••" autocomplete="current-password" minlength="6" required>
+              <button class="botao-olho" type="button" aria-label="Mostrar senha"></button>
+            </div>
+            <span class="campo__erro"></span>
+          </div>
+
+          <div class="login__opcoes">
+            <label><input type="checkbox" id="lembrar"> Lembrar de mim</label>
+            <a href="#" id="esqueci-senha">Esqueci minha senha</a>
+          </div>
+
+          <button class="botao botao--primario botao--largo" type="submit">Entrar</button>
+
+          <p class="login__mensagem" id="mensagem-login" role="alert" hidden></p>
+        </form>
+
+        <p class="login__trocar">
+          <span id="texto-trocar">Ainda não tem uma conta?</span>
+          <button type="button" id="botao-trocar">Crie agora</button>
+        </p>
+
+        <a class="login__voltar" href="index.html">← Voltar para o site</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

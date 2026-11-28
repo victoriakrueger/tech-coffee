@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cafés em grãos, moídos, cápsulas e bebidas da Tech Coffee.">
+  <title>Grãos e cafés | Tech Coffee</title>
+
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+
+  <script src="js/dados.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/componentes/tc-header.js" defer></script>
+  <script src="js/componentes/tc-footer.js" defer></script>
+  <script src="js/componentes/cards.js" defer></script>
+  <script src="js/paginas/graos.js" defer></script>
+</head>
+<body>
+  <tc-header ativo="produtos"></tc-header>
+
+  <main id="conteudo">
+    <section class="topo-pagina">
+      <div class="container">
+        <span class="sobretitulo">Um menu para diferentes preferências</span>
+        <h1>Do expresso intenso ao cappuccino.</h1>
+        <p class="topo-pagina__texto">
+          Cafés selecionados para combinar com a sua máquina e com o seu momento:
+          em grãos, moídos, em cápsulas ou prontos para preparar.
+        </p>
+      </div>
+    </section>
+
+    <section class="secao secao--sem-topo" aria-label="Lista de cafés">
+      <div class="container">
+        <!-- Botões de filtro criados pelo JavaScript (js/paginas/graos.js) -->
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+
+        <p class="visualmente-oculto" id="contador" aria-live="polite"></p>
+
+        <div class="grade-produtos" id="lista-produtos"></div>
+      </div>
+    </section>
+  </main>
+
+  <tc-footer></tc-footer>
+</body>
+</html>
