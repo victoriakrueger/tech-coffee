@@ -5,7 +5,7 @@ Ele foi programado a partir do protótipo de alta fidelidade feito no Figma na N
 
 A Tech Coffee aluga máquinas de café e vende cafés selecionados para casas e escritórios.
 
-🔗 **Site publicado:** `https://SEU-USUARIO.github.io/tech-coffee/` *(atualizar depois de publicar)*
+🔗 **Site publicado:** `https://victoriakrueger.github.io/tech-coffee/index.html`
 
 ---
 
@@ -91,36 +91,10 @@ O layout se adapta a três faixas de tela:
 
 ---
 
-## ▶️ Como rodar localmente
-
-Não precisa instalar nada. Basta abrir o `index.html` no navegador.
-Se preferir, use a extensão **Live Server** do VS Code.
-
----
-
-## 🚀 Como publicar no GitHub Pages
-
-1. Crie um repositório **público** no GitHub (ex.: `tech-coffee`).
-2. Envie todos os arquivos desta pasta para a branch `main`. O `index.html` deve ficar na raiz.
-3. No repositório, vá em **Settings → Pages**.
-4. Em **Source**, escolha **Deploy from a branch**. Depois selecione **main** e a pasta **/(root)** e clique em **Save**.
-5. Aguarde 1 ou 2 minutos. O link aparece no topo da página: `https://SEU-USUARIO.github.io/tech-coffee/`
-6. Atualize o link no início deste README.
-
----
-
-## 🖼️ Imagens
-
-As fotos em `assets/img/` são as mesmas do protótipo no Figma. Elas foram tratadas para aumentar a resolução (redução de ruído, ampliação e nitidez).
-Para trocar uma imagem, basta alterar o caminho em `js/dados.js`. A imagem do topo da home fica no `index.html`.
-
----
-
 ## 👥 Equipe
 
-| Integrante | Responsabilidade |
-|---|---|
-| Nome | Página / componente |
-| Nome | Página / componente |
-| Nome | Página / componente |
-| Nome | Página / componente |
+| Integrantes | 
+| Ana Julya | 
+| Julia | 
+| Monica | 
+| Victoria | 
